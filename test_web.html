@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Access Management - Navigation Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt me-2"></i>
+                Office Access Management
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="#dashboard">Dashboard</a>
+                <a class="nav-link" href="#cameras">Cameras</a>
+                <a class="nav-link" href="#employees">Employees</a>
+                <a class="nav-link" href="#access-logs">Access Logs</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div id="dashboard" class="section active">
+            <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+            <p>This is the dashboard section.</p>
+        </div>
+
+        <div id="cameras" class="section">
+            <h2><i class="fas fa-video me-2"></i>Cameras</h2>
+            <p>This is the cameras section.</p>
+        </div>
+
+        <div id="employees" class="section">
+            <h2><i class="fas fa-users me-2"></i>Employees</h2>
+            <p>This is the employees section.</p>
+        </div>
+
+        <div id="access-logs" class="section">
+            <h2><i class="fas fa-history me-2"></i>Access Logs</h2>
+            <p>This is the access logs section.</p>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionName) {
+            console.log('Showing section:', sectionName);
+            
+            // Hide all sections
+            const sections = ['dashboard', 'cameras', 'employees', 'access-logs'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    element.style.display = 'none';
+                }
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                console.log('Section displayed:', sectionName);
+            } else {
+                console.error('Section not found:', sectionName);
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`[href="#${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+                console.log('Active link updated:', sectionName);
+            } else {
+                console.error('Active link not found for:', sectionName);
+            }
+        }
+
+        // Add click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('href').substring(1);
+                    showSection(section);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

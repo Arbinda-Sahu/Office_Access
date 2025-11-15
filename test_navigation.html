@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test</title>
+    <style>
+        .nav-link {
+            cursor: pointer;
+            padding: 10px;
+            margin: 5px;
+            background: #f0f0f0;
+            display: inline-block;
+        }
+
+        .nav-link.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Navigation Test</h1>
+
+    <nav>
+        <a class="nav-link active" href="#dashboard">Dashboard</a>
+        <a class="nav-link" href="#cameras">Cameras</a>
+        <a class="nav-link" href="#employees">Employees</a>
+        <a class="nav-link" href="#access-logs">Access Logs</a>
+    </nav>
+
+    <div id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <p>This is the dashboard section.</p>
+    </div>
+
+    <div id="cameras" class="section">
+        <h2>Cameras</h2>
+        <p>This is the cameras section.</p>
+    </div>
+
+    <div id="employees" class="section">
+        <h2>Employees</h2>
+        <p>This is the employees section.</p>
+    </div>
+
+    <div id="access-logs" class="section">
+        <h2>Access Logs</h2>
+        <p>This is the access logs section.</p>
+    </div>
+
+    <script>
+        function showSection(sectionName) {
+            console.log('Showing section:', sectionName);
+
+            // Hide all sections
+            const sections = ['dashboard', 'cameras', 'employees', 'access-logs'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    element.style.display = 'none';
+                }
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                console.log('Section displayed:', sectionName);
+            } else {
+                console.error('Section not found:', sectionName);
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`[href="#${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+                console.log('Active link updated:', sectionName);
+            } else {
+                console.error('Active link not found for:', sectionName);
+            }
+        }
+
+        // Add click handlers
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const section = this.getAttribute('href').substring(1);
+                showSection(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Camera Test</title>
+</head>
+
+<body>
+    <h1>Camera Test</h1>
+
+    <div>
+        <label>Choose Method:</label>
+        <input type="radio" name="method" value="upload" checked onchange="toggleMethod()"> Upload
+        <input type="radio" name="method" value="camera" onchange="toggleMethod()"> Camera
+    </div>
+
+    <div id="uploadMethod" style="display: block;">
+        <input type="file" id="fileInput" accept="image/*">
+    </div>
+
+    <div id="cameraMethod" style="display: none;">
+        <video id="video" width="320" height="240" autoplay style="display: none;"></video>
+        <canvas id="canvas" width="320" height="240" style="display: none;"></canvas>
+        <button onclick="startCamera()">Start Camera</button>
+        <button onclick="capturePhoto()" style="display: none;">Capture Photo</button>
+        <button onclick="stopCamera()" style="display: none;">Stop Camera</button>
+    </div>
+
+    <div id="preview"></div>
+
+    <script>
+        let stream = null;
+
+        function toggleMethod() {
+            const method = document.querySelector('input[name="method"]:checked').value;
+            const uploadMethod = document.getElementById('uploadMethod');
+            const cameraMethod = document.getElementById('cameraMethod');
+
+            console.log('Method selected:', method);
+
+            if (method === 'upload') {
+                uploadMethod.style.display = 'block';
+                cameraMethod.style.display = 'none';
+                stopCamera();
+            } else {
+                uploadMethod.style.display = 'none';
+                cameraMethod.style.display = 'block';
+            }
+        }
+
+        async function startCamera() {
+            try {
+                console.log('Starting camera...');
+                const video = document.getElementById('video');
+                const startBtn = document.querySelector('button[onclick="startCamera()"]');
+                const captureBtn = document.querySelector('button[onclick="capturePhoto()"]');
+                const stopBtn = document.querySelector('button[onclick="stopCamera()"]');
+
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        width: 320,
+                        height: 240,
+                        facingMode: 'user'
+                    }
+                });
+
+                video.srcObject = stream;
+                video.style.display = 'block';
+
+                startBtn.style.display = 'none';
+                captureBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'inline-block';
+
+                console.log('Camera started successfully');
+            } catch (error) {
+                console.error('Error starting camera:', error);
+                alert('Error starting camera: ' + error.message);
+            }
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const preview = document.getElementById('preview');
+
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, 320, 240);
+
+            const imageData = canvas.toDataURL('image/jpeg');
+            preview.innerHTML = `
+                <h3>Captured Photo:</h3>
+                <img src="${imageData}" style="max-width: 320px; border: 2px solid #ccc;">
+            `;
+
+            console.log('Photo captured successfully');
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+
+            const video = document.getElementById('video');
+            const startBtn = document.querySelector('button[onclick="startCamera()"]');
+            const captureBtn = document.querySelector('button[onclick="capturePhoto()"]');
+            const stopBtn = document.querySelector('button[onclick="stopCamera()"]');
+
+            video.style.display = 'none';
+            startBtn.style.display = 'inline-block';
+            captureBtn.style.display = 'none';
+            stopBtn.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>
